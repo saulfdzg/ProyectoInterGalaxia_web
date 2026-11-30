@@ -1,0 +1,119 @@
+/* ==========================================================================
+   InterGalaxia FS - Estilos específicos de Plantilla
+   ========================================================================== */
+
+.squad-filters .btn-outline-secondary {
+  color: var(--ig-text-muted);
+  border-color: var(--ig-border);
+}
+
+.squad-filters .btn-outline-secondary:hover {
+  color: var(--ig-text);
+  background-color: var(--ig-surface-elevated);
+}
+
+/* Tarjeta de jugador */
+.player-card {
+  background: linear-gradient(155deg, #1a1a22 0%, #111115 100%);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--ig-transition), border-color var(--ig-transition),
+    box-shadow var(--ig-transition);
+}
+
+.player-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 0, 17, 0.5);
+  box-shadow: 0 12px 26px rgba(255, 0, 17, 0.14);
+}
+
+.player-header {
+  position: relative;
+  height: 150px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 0, 17, 0.22), transparent 60%),
+    linear-gradient(180deg, #1f191d 0%, #131318 100%);
+  border-bottom: 1px solid var(--ig-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-dorsal {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.9rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.18);
+  line-height: 1;
+}
+
+.player-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(255, 0, 17, 0.12);
+  border: 2px solid rgba(255, 0, 17, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ig-text);
+}
+
+.player-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ig-border);
+}
+
+.mini-stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.45rem;
+  padding: 0.35rem;
+  text-align: center;
+}
+
+/* Paneles de rankings y gráfico */
+.stats-panel {
+  background: linear-gradient(155deg, #18181f 0%, #111115 100%);
+}
+
+.ranking-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.92rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.radar-container {
+  position: relative;
+  height: 260px;
+}
+
+/* Modal */
+.ig-modal-content {
+  background-color: var(--ig-surface);
+  color: var(--ig-text);
+  border: 1px solid var(--ig-border);
+}
+
+.modal-dorsal {
+  font-size: 1.4rem;
+  color: var(--ig-primary);
+}
+
+.modal-stat-tile {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ig-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.5rem;
+}

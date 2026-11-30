@@ -1,0 +1,77 @@
+/* ==========================================================================
+   InterGalaxia FS - Estilos específicos de Galería
+   ========================================================================== */
+
+.gallery-card {
+  overflow: hidden;
+  background: linear-gradient(155deg, #191920 0%, #111115 100%);
+  transition: transform var(--ig-transition), border-color var(--ig-transition),
+    box-shadow var(--ig-transition);
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 0, 17, 0.45);
+  box-shadow: 0 12px 26px rgba(255, 0, 17, 0.14);
+}
+
+.gallery-thumb {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(255, 0, 17, 0.14), transparent 65%),
+    #0e0e12;
+  border-bottom: 1px solid var(--ig-border);
+}
+
+.gallery-thumb img,
+.gallery-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-type-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: auto !important;
+  height: auto !important;
+  display: inline-flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.play-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 0, 17, 0.9);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(255, 0, 17, 0.35);
+  transition: transform var(--ig-transition);
+}
+
+.gallery-card:hover .play-badge {
+  transform: scale(1.08);
+}
+
+.gallery-filters .btn-outline-secondary {
+  color: var(--ig-text-muted);
+  border-color: var(--ig-border);
+}
+
+.gallery-filters .btn-outline-secondary:hover {
+  color: var(--ig-text);
+  background-color: var(--ig-surface-elevated);
+}
+
+/* Modal multimedia */
+.ig-modal-content {
+  background-color: var(--ig-surface);
+  color: var(--ig-text);
+  border: 1px solid var(--ig-border);
+}

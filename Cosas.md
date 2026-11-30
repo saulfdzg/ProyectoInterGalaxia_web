@@ -26,8 +26,6 @@ ProyectoInterGalaxia_web/
 ```
 
 ## Convenciones MPA (sin bundler)
-- **Navbar y Footer compartidos:** Cada `.html` incluye contenedores vacíos (`<header id="app-navbar"></header>`, `<footer id="app-footer"></footer>`) y `components/navbar/navbar.js` los renderiza marcando el enlace activo según `window.location.pathname`.
-- **Estado entre páginas:** Uso de `localStorage` (gestionado desde `src/utils/`) para mantener el carrito de la tienda o preferencias al navegar entre documentos HTML.
 - **Carga de CSS y JS:** Sin bundler, el CSS se enlaza en el `<head>` de cada `<pagina>.html` mediante `<link rel="stylesheet" ...>` (no dentro del `.js`). Los scripts propios se cargan con `<script type="module" src="./<pagina>.js"></script>`.
 - **Carga de librerías NPM:** Al no haber bundler, en el navegador se cargan desde `node_modules/` mediante `<script type="importmap">` (para usar `import ... from 'libreria'` en los módulos ES), por ruta directa al archivo ESM/UMD en `node_modules/<paquete>/dist/...`, o con `<script>`/`<link>` en el HTML.
 

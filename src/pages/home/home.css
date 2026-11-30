@@ -1,0 +1,64 @@
+/* ==========================================================================
+   InterGalaxia FS - Estilos específicos de Home
+   ========================================================================== */
+
+/* Contenedor de la futura foto del equipo en el Hero */
+.hero-photo-placeholder {
+  min-height: 260px;
+  border: 1px dashed rgba(255, 0, 17, 0.4);
+  background:
+    radial-gradient(circle at top right, rgba(255, 0, 17, 0.16), transparent 55%),
+    linear-gradient(135deg, #16161c 0%, #101014 100%);
+}
+
+/* Tarjeta destacada del próximo partido */
+.match-highlight-card {
+  background: linear-gradient(145deg, #1b1519 0%, #121216 100%);
+  border-color: rgba(255, 0, 17, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Tarjetas de estadísticas rápidas */
+.stat-card {
+  background: linear-gradient(160deg, #191920 0%, #121216 100%);
+  transition: transform var(--ig-transition), border-color var(--ig-transition),
+    box-shadow var(--ig-transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 0, 17, 0.45);
+  box-shadow: 0 10px 24px rgba(255, 0, 17, 0.12);
+}
+
+/* Paneles de Top 4 Clasificación y Top 3 Plantilla */
+.highlight-panel {
+  background: linear-gradient(155deg, #18181f 0%, #111115 100%);
+}
+
+/* Mini tabla de clasificación */
+.ig-mini-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ig-text);
+}
+
+.ig-mini-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ig-mini-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ig-row-highlight {
+  background: linear-gradient(90deg, rgba(255, 0, 17, 0.18), rgba(255, 0, 17, 0.04));
+}
+
+/* Items de goleadores y asistentes */
+.leader-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.92rem;
+}

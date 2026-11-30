@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InterGalaxia FS | Plantilla</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./plantilla.css" />
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../home/home.html">
+                    <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="68"
+                        height="68" class="object-fit-contain navbar-logo">
+                    <span>Inter Galaxia <span class="text-primary">FS</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../home/home.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="./plantilla.html">Plantilla</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../clasificacion/clasificacion.html">Clasificación</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../calendario/calendario.html">Calendario</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="../galeria/galeria.html"
+                            class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2">
+                            <i data-lucide="images" width="16" height="16"></i>
+                            <span>Galería</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <!-- Cabecera y filtros por posición -->
+            <section class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+                <div>
+                    <span class="badge text-bg-primary mb-2">Temporada 2026/27 · Fútbol Sala</span>
+                    <h1 class="display-6 fw-bold mb-1">Plantilla y Estadísticas</h1>
+                    <p class="text-muted mb-0">Jugadores del club, dorsales, rendimiento individual y rankings de la temporada.</p>
+                </div>
+
+                <div class="btn-group flex-wrap squad-filters" role="group" aria-label="Filtrar por posición">
+                    <button type="button" class="btn btn-primary active" data-position="all">Todos</button>
+                    <button type="button" class="btn btn-outline-secondary" data-position="Portero">Porteros</button>
+                    <button type="button" class="btn btn-outline-secondary" data-position="Cierre">Cierres</button>
+                    <button type="button" class="btn btn-outline-secondary" data-position="Ala">Alas</button>
+                    <button type="button" class="btn btn-outline-secondary" data-position="Pívot">Pívots</button>
+                </div>
+            </section>
+
+            <!-- Grid de jugadores (se renderiza desde plantilla.js) -->
+            <section class="row g-4 mb-5" id="players-grid"></section>
+
+            <!-- Rankings y gráfico comparativo -->
+            <section class="pt-3">
+                <h2 class="h4 fw-bold mb-4 d-flex align-items-center gap-2">
+                    <i data-lucide="bar-chart-3" width="22" height="22" class="text-primary"></i>
+                    <span>Rankings y Estadísticas del Equipo</span>
+                </h2>
+
+                <div class="row g-4 mb-4">
+                    <!-- Clasificación de Goleadores -->
+                    <div class="col-lg-4">
+                        <div class="card stats-panel h-100">
+                            <div class="card-body p-4">
+                                <h3 class="h6 fw-bold text-uppercase text-muted mb-3 d-flex align-items-center gap-2">
+                                    <i data-lucide="flame" width="18" height="18" class="text-primary"></i>
+                                    <span>Goleadores</span>
+                                </h3>
+                                <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="scorers-ranking"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clasificación de Asistentes -->
+                    <div class="col-lg-4">
+                        <div class="card stats-panel h-100">
+                            <div class="card-body p-4">
+                                <h3 class="h6 fw-bold text-uppercase text-muted mb-3 d-flex align-items-center gap-2">
+                                    <i data-lucide="sparkles" width="18" height="18" class="text-primary"></i>
+                                    <span>Asistentes</span>
+                                </h3>
+                                <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="assists-ranking"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Más Participativos (Partidos y Disciplina) -->
+                    <div class="col-lg-4">
+                        <div class="card stats-panel h-100">
+                            <div class="card-body p-4">
+                                <h3 class="h6 fw-bold text-uppercase text-muted mb-3 d-flex align-items-center gap-2">
+                                    <i data-lucide="shield-alert" width="18" height="18" class="text-primary"></i>
+                                    <span>Participación y Tarjetas</span>
+                                </h3>
+                                <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="discipline-ranking"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico general con Chart.js -->
+                <div class="card stats-panel">
+                    <div class="card-body p-4">
+                        <h3 class="h6 fw-bold mb-3">Comparativa de Goles y Asistencias por Jugador</h3>
+                        <div class="chart-container">
+                            <canvas id="teamStatsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de detalle del jugador (con gráfico Radar de Chart.js) -->
+    <div class="modal fade" id="playerModal" tabindex="-1" aria-labelledby="playerModalName" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="modal-dorsal fw-bold" id="playerModalDorsal">#10</span>
+                        <div>
+                            <h2 class="modal-title h5 fw-bold mb-0" id="playerModalName">Jugador</h2>
+                            <small class="text-muted" id="playerModalPosition">Posición</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <div class="row g-2 text-center" id="playerModalStats"></div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="radar-container">
+                                <canvas id="playerRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ig-footer mt-auto py-4 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row g-4 align-items-center justify-content-between">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="48"
+                            height="48" class="object-fit-contain">
+                        <div>
+                            <p class="fw-bold mb-0">Inter Galaxia <span class="text-primary">FS</span></p>
+                            <small class="text-muted">Equipo de Fútbol Sala · Fundado el 23/09/2026</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="d-flex flex-wrap justify-content-md-end gap-3 gap-md-4">
+                        <a href="mailto:intergalaxiafs@gmail.com"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
+                            <span>intergalaxiafs@gmail.com</span>
+                        </a>
+
+                        <a href="https://instagram.com/intergalaxiafs" target="_blank" rel="noopener noreferrer"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="instagram" width="18" height="18" class="text-primary"></i>
+                            <span>@intergalaxiafs</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3 border-secondary border-opacity-25" />
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+                <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
+                <span class="d-inline-flex align-items-center gap-1">
+                    <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>
+                    <span>Temporada 2026/27 · Pabellón Municipal</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Librerías externas -->
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../node_modules/chart.js/dist/chart.umd.min.js"></script>
+    <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="../../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+
+    <!-- Lógica propia de la página -->
+    <script type="module" src="./plantilla.js"></script>
+</body>
+
+</html>

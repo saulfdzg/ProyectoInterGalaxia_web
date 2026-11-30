@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InterGalaxia FS | Inicio</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./home.css" />
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="./home.html">
+                    <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="68"
+                        height="68" class="object-fit-contain navbar-logo">
+                    <span>Inter Galaxia <span class="text-primary">FS</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="./home.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../plantilla/plantilla.html">Plantilla</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../clasificacion/clasificacion.html">Clasificación</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../calendario/calendario.html">Calendario</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="../galeria/galeria.html"
+                            class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2">
+                            <i data-lucide="images" width="16" height="16"></i>
+                            <span>Galería</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero / Portada -->
+        <section class="hero-section py-4 py-lg-5">
+            <div class="container">
+                <!-- Espacio reservado para la foto del equipo (encima de descripción y próximo partido) -->
+                <div
+                    class="hero-photo-placeholder card mb-4 d-flex flex-column align-items-center justify-content-center text-center p-5">
+                    <i data-lucide="camera" width="44" height="44" class="text-primary mb-2"></i>
+                    <p class="fw-semibold mb-1 fs-5">Foto oficial del equipo</p>
+                    <small class="text-muted">Espacio reservado para la imagen del equipo en portada</small>
+                </div>
+
+                <!-- Descripción del club + Próximo partido -->
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="badge text-bg-primary mb-3">Temporada 2026/27 · Fútbol Sala</span>
+                        <h1 class="hero-title display-4 fw-bold mb-3">Inter Galaxia FS</h1>
+                        <p class="hero-subtitle lead mb-0">
+                            Web oficial del equipo. Creado el 23/09/2026. Toda la actualidad del club,
+                            resultados, estadísticas, fotos y vídeos de los partidos en un solo lugar.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <article class="card match-highlight-card shadow-sm h-100">
+                            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-uppercase small fw-semibold text-primary">Próximo
+                                            Partido</span>
+                                        <span class="badge text-bg-secondary" id="next-match-round">Jornada 5</span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center text-center my-3">
+                                        <div class="team-box">
+                                            <p class="fw-bold mb-0" id="next-match-home">Inter Galaxia FS</p>
+                                            <small class="text-muted">Local</small>
+                                        </div>
+                                        <span class="fs-4 fw-bold px-3 text-primary">VS</span>
+                                        <div class="team-box">
+                                            <p class="fw-bold mb-0" id="next-match-away">Rival FC</p>
+                                            <small class="text-muted">Visitante</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <hr />
+                                    <div class="d-flex justify-content-between small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <i data-lucide="clock" width="16" height="16"></i>
+                                            <span id="next-match-date">Sábado · 18:30</span>
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <i data-lucide="map-pin" width="16" height="16"></i>
+                                            <span id="next-match-venue">Pabellón Municipal</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumen rápido de la temporada -->
+        <section class="stats-summary py-4">
+            <div class="container">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card text-center h-100">
+                            <div class="card-body">
+                                <i data-lucide="trophy" class="mb-2 text-primary"></i>
+                                <h2 class="h3 fw-bold mb-1" id="stat-position">2º</h2>
+                                <p class="text-muted small mb-0">Posición en Liga</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card text-center h-100">
+                            <div class="card-body">
+                                <i data-lucide="award" class="mb-2 text-primary"></i>
+                                <h2 class="h3 fw-bold mb-1" id="stat-points">12</h2>
+                                <p class="text-muted small mb-0">Puntos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card text-center h-100">
+                            <div class="card-body">
+                                <i data-lucide="flame" class="mb-2 text-primary"></i>
+                                <h2 class="h3 fw-bold mb-1" id="stat-goals">30</h2>
+                                <p class="text-muted small mb-0">Goles a Favor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card text-center h-100">
+                            <div class="card-body">
+                                <i data-lucide="check-circle" class="mb-2 text-primary"></i>
+                                <h2 class="h3 fw-bold mb-1" id="stat-wins">4</h2>
+                                <p class="text-muted small mb-0">Victorias</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información destacada: Top 4 Clasificación + Top 3 Goleadores y Asistentes -->
+        <section class="highlights-section py-4 pb-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Top 4 Clasificación -->
+                    <div class="col-lg-6">
+                        <div class="card highlight-panel h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                                        <i data-lucide="bar-chart-2" width="20" height="20" class="text-primary"></i>
+                                        <span>Top 4 · Clasificación</span>
+                                    </h2>
+                                    <a href="../clasificacion/clasificacion.html"
+                                        class="small text-primary text-decoration-none fw-semibold">
+                                        Ver completa →
+                                    </a>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-borderless align-middle mb-0 ig-mini-table">
+                                        <thead>
+                                            <tr
+                                                class="text-muted small border-bottom border-secondary border-opacity-25">
+                                                <th>#</th>
+                                                <th>Equipo</th>
+                                                <th class="text-center">PJ</th>
+                                                <th class="text-end">Pts</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="top-standings-body">
+                                            <tr>
+                                                <td class="fw-bold">1</td>
+                                                <td>Aor Distrito XV</td>
+                                                <td class="text-center">4</td>
+                                                <td class="text-end fw-bold">12</td>
+                                            </tr>
+                                            <tr class="ig-row-highlight">
+                                                <td class="fw-bold text-primary">2</td>
+                                                <td class="fw-semibold">Inter Galaxia FS</td>
+                                                <td class="text-center">5</td>
+                                                <td class="text-end fw-bold text-primary">12</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">3</td>
+                                                <td>Racing San Blas</td>
+                                                <td class="text-center">4</td>
+                                                <td class="text-end fw-bold">10</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">4</td>
+                                                <td>Futbol Champagne</td>
+                                                <td class="text-center">4</td>
+                                                <td class="text-end fw-bold">10</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top 3 Goleadores y Asistentes -->
+                    <div class="col-lg-6">
+                        <div class="card highlight-panel h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                                        <i data-lucide="medal" width="20" height="20" class="text-primary"></i>
+                                        <span>Top 3 · Plantilla</span>
+                                    </h2>
+                                    <a href="../plantilla/plantilla.html"
+                                        class="small text-primary text-decoration-none fw-semibold">
+                                        Ver plantilla →
+                                    </a>
+                                </div>
+
+                                <div class="row g-3">
+                                    <!-- Top 3 Goleadores -->
+                                    <div class="col-sm-6">
+                                        <h3 class="small text-uppercase text-muted fw-semibold mb-2">Goleadores</h3>
+                                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="top-scorers-list">
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-primary me-2">1.</strong>Martín</span>
+                                                <span class="badge text-bg-primary">8 goles</span>
+                                            </li>
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-muted me-2">2.</strong>Saúl</span>
+                                                <span class="badge text-bg-secondary">8 goles</span>
+                                            </li>
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-muted me-2">3.</strong>Alvaro</span>
+                                                <span class="badge text-bg-secondary">5 goles</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Top 3 Asistentes -->
+                                    <div class="col-sm-6">
+                                        <h3 class="small text-uppercase text-muted fw-semibold mb-2">Asistentes</h3>
+                                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="top-assists-list">
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-primary me-2">1.</strong>Martín</span>
+                                                <span class="badge text-bg-primary">7 asist.</span>
+                                            </li>
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-muted me-2">2.</strong>Alvaro</span>
+                                                <span class="badge text-bg-secondary">5 asist.</span>
+                                            </li>
+                                            <li class="leader-item d-flex justify-content-between align-items-center">
+                                                <span><strong class="text-muted me-2">3.</strong>Saúl</span>
+                                                <span class="badge text-bg-secondary">4 asist.</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ig-footer mt-auto py-4 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row g-4 align-items-center justify-content-between">
+                <!-- Identidad del club -->
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="48"
+                            height="48" class="object-fit-contain">
+                        <div>
+                            <p class="fw-bold mb-0">Inter Galaxia <span class="text-primary">FS</span></p>
+                            <small class="text-muted">Equipo de Fútbol Sala · Fundado el 23/09/2026</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacto y redes -->
+                <div class="col-md-7">
+                    <div class="d-flex flex-wrap justify-content-md-end gap-3 gap-md-4">
+                        <a href="mailto:intergalaxiafs@gmail.com"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
+                            <span>intergalaxia@gmail.com</span>
+                        </a>
+
+                        <a href="https://instagram.com/intergalaxiafs" target="_blank" rel="noopener noreferrer"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="instagram" width="18" height="18" class="text-primary"></i>
+                            <span>@inter_galaxia_</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3 border-secondary border-opacity-25" />
+
+            <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+                <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
+                <span class="d-inline-flex align-items-center gap-1">
+                    <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>
+                    <span>Temporada 2026/27 · Ciudad Lineal</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Librerías externas -->
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="../../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+
+    <!-- Lógica propia de la página -->
+    <script type="module" src="./home.js"></script>
+</body>
+
+</html>

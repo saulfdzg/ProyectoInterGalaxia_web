@@ -1,0 +1,140 @@
+/* ==========================================================================
+   InterGalaxia FS - Estilos globales
+   Complementa Bootstrap 5 con la identidad visual del club
+   ========================================================================== */
+
+:root {
+  /* Paleta principal (Negro y Rojo) */
+  --ig-bg: #0a0a0c;
+  --ig-surface: #141417;
+  --ig-surface-elevated: #1c1c21;
+  --ig-border: rgba(255, 255, 255, 0.09);
+
+  --ig-primary: #ff0011;
+  --ig-primary-hover: #cc000e;
+  --ig-accent: #ff3b47;
+
+  --ig-text: #f5f5f5;
+  --ig-text-muted: #a1a1aa;
+
+  /* Radios y sombras */
+  --ig-radius: 0.75rem;
+  --ig-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ig-transition: 0.25s ease;
+
+  /* Sobrescribir variables clave de Bootstrap 5 */
+  --bs-body-bg: var(--ig-bg);
+  --bs-body-color: var(--ig-text);
+  --bs-primary: var(--ig-primary);
+  --bs-primary-rgb: 255, 0, 17;
+  --bs-secondary-color: var(--ig-text-muted);
+  --bs-border-color: var(--ig-border);
+}
+
+/* Base y layout sticky footer */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ig-bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 0, 17, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 30%, rgba(255, 0, 17, 0.08), transparent 42%),
+    linear-gradient(180deg, #0b0b0f 0%, #111116 55%, #09090b 100%);
+  background-attachment: fixed;
+  color: var(--ig-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+/* Enlaces y botones */
+a {
+  transition: color var(--ig-transition), opacity var(--ig-transition);
+}
+
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: transform var(--ig-transition), box-shadow var(--ig-transition),
+    background-color var(--ig-transition);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--ig-primary);
+  --bs-btn-border-color: var(--ig-primary);
+  --bs-btn-hover-bg: var(--ig-primary-hover);
+  --bs-btn-hover-border-color: var(--ig-primary-hover);
+  --bs-btn-active-bg: var(--ig-primary-hover);
+  --bs-btn-active-border-color: var(--ig-primary-hover);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--ig-accent);
+  --bs-btn-border-color: var(--ig-primary);
+  --bs-btn-hover-bg: var(--ig-primary);
+  --bs-btn-hover-border-color: var(--ig-primary);
+  --bs-btn-active-bg: var(--ig-primary-hover);
+  --bs-btn-active-border-color: var(--ig-primary-hover);
+}
+
+/* Navbar compartido */
+.navbar {
+  background-color: rgba(10, 10, 12, 0.92) !important;
+  backdrop-filter: blur(10px);
+}
+
+.navbar .nav-link {
+  color: var(--ig-text-muted);
+  font-weight: 500;
+  padding-inline: 0.75rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--ig-text);
+}
+
+.navbar .nav-link.active {
+  position: relative;
+}
+
+/* Tarjetas compartidas */
+.card {
+  background-color: var(--ig-surface);
+  color: var(--ig-text);
+  border: 1px solid var(--ig-border);
+  border-radius: var(--ig-radius);
+}
+
+.text-muted {
+  color: var(--ig-text-muted) !important;
+}
+
+/* Iconos Lucide alineados */
+[data-lucide],
+svg.lucide {
+  flex-shrink: 0;
+}
+
+/* Footer compartido */
+.ig-footer {
+  background: linear-gradient(180deg, rgba(16, 16, 20, 0.95) 0%, #070709 100%);
+}
+
+.ig-footer-link {
+  color: var(--ig-text-muted);
+  transition: color var(--ig-transition), transform var(--ig-transition);
+}
+
+.ig-footer-link:hover {
+  color: var(--ig-text);
+  transform: translateY(-1px);
+}
