@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InterGalaxia FS | Clasificación</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./clasificacion.css" />
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../home/home.html">
+                    <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="68"
+                        height="68" class="object-fit-contain navbar-logo">
+                    <span>Inter Galaxia <span class="text-primary">FS</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../home/home.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../plantilla/plantilla.html">Plantilla</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="./clasificacion.html">Clasificación</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../calendario/calendario.html">Calendario</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="../galeria/galeria.html"
+                            class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2">
+                            <i data-lucide="images" width="16" height="16"></i>
+                            <span>Galería</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <!-- Cabecera -->
+            <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="badge text-bg-primary mb-2">Liga Municipal · Temporada 2026/27</span>
+                    <h1 class="display-6 fw-bold mb-1">Clasificación</h1>
+                    <p class="text-muted mb-0">Tabla general actualizada, diferencia de goles y racha de los equipos.</p>
+                </div>
+
+                <!-- Buscador de equipo -->
+                <div class="search-box">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text ig-input-addon">
+                            <i data-lucide="search" width="16" height="16"></i>
+                        </span>
+                        <input type="search" class="form-control ig-search-input" id="team-search"
+                            placeholder="Buscar equipo..." aria-label="Buscar equipo" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen rápido de Inter Galaxia FS -->
+            <section class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="card standings-kpi text-center h-100">
+                        <div class="card-body">
+                            <i data-lucide="trophy" class="mb-2 text-primary"></i>
+                            <h2 class="h4 fw-bold mb-0" id="club-rank">-</h2>
+                            <small class="text-muted">Posición Actual</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card standings-kpi text-center h-100">
+                        <div class="card-body">
+                            <i data-lucide="award" class="mb-2 text-primary"></i>
+                            <h2 class="h4 fw-bold mb-0" id="club-points">-</h2>
+                            <small class="text-muted">Puntos</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card standings-kpi text-center h-100">
+                        <div class="card-body">
+                            <i data-lucide="trending-up" class="mb-2 text-primary"></i>
+                            <h2 class="h4 fw-bold mb-0" id="club-gd">-</h2>
+                            <small class="text-muted">Diferencia de Goles</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card standings-kpi text-center h-100">
+                        <div class="card-body">
+                            <i data-lucide="zap" class="mb-2 text-primary"></i>
+                            <h2 class="h4 fw-bold mb-0" id="club-gf">-</h2>
+                            <small class="text-muted">Goles a Favor</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabla de Clasificación -->
+            <section class="card standings-card mb-4">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0 ig-standings-table">
+                            <thead>
+                                <tr class="text-muted small text-uppercase">
+                                    <th class="ps-4">#</th>
+                                    <th>Equipo</th>
+                                    <th class="text-center">PJ</th>
+                                    <th class="text-center">G</th>
+                                    <th class="text-center">E</th>
+                                    <th class="text-center">P</th>
+                                    <th class="text-center">GF</th>
+                                    <th class="text-center">GC</th>
+                                    <th class="text-center">DG</th>
+                                    <th class="text-center d-none d-md-table-cell">Racha</th>
+                                    <th class="text-end pe-4">Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standings-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer border-top border-secondary border-opacity-25 px-4 py-3">
+                    <div class="d-flex flex-wrap gap-3 small text-muted">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <span class="zone-dot zone-top"></span> Playoff / Ascenso (1º - 2º)
+                        </span>
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <span class="zone-dot zone-relegation"></span> Descenso (7º - 8º)
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráfico de puntos con Chart.js -->
+            <section class="card standings-card">
+                <div class="card-body p-4">
+                    <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i data-lucide="bar-chart-2" width="18" height="18" class="text-primary"></i>
+                        <span>Comparativa de Puntos en la Liga</span>
+                    </h2>
+                    <div class="chart-container">
+                        <canvas id="standingsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ig-footer mt-auto py-4 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row g-4 align-items-center justify-content-between">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="48"
+                            height="48" class="object-fit-contain">
+                        <div>
+                            <p class="fw-bold mb-0">Inter Galaxia <span class="text-primary">FS</span></p>
+                            <small class="text-muted">Equipo de Fútbol Sala · Fundado el 23/09/2026</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="d-flex flex-wrap justify-content-md-end gap-3 gap-md-4">
+                        <a href="mailto:intergalaxiafs@gmail.com"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
+                            <span>intergalaxiafs@gmail.com</span>
+                        </a>
+
+                        <a href="https://instagram.com/intergalaxiafs" target="_blank" rel="noopener noreferrer"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="instagram" width="18" height="18" class="text-primary"></i>
+                            <span>@intergalaxiafs</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3 border-secondary border-opacity-25" />
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+                <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
+                <span class="d-inline-flex align-items-center gap-1">
+                    <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>
+                    <span>Temporada 2026/27 · Pabellón Municipal</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Librerías externas -->
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../node_modules/chart.js/dist/chart.umd.min.js"></script>
+    <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="../../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+
+    <!-- Lógica propia de la página -->
+    <script type="module" src="./clasificacion.js"></script>
+</body>
+
+</html>

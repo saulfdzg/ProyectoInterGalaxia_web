@@ -1,0 +1,132 @@
+/* ==========================================================================
+   InterGalaxia FS - Estilos específicos de Clasificación
+   ========================================================================== */
+
+.standings-kpi,
+.standings-card {
+  background: linear-gradient(155deg, #191920 0%, #111115 100%);
+}
+
+.standings-kpi {
+  transition: transform var(--ig-transition), border-color var(--ig-transition);
+}
+
+.standings-kpi:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 0, 17, 0.45);
+}
+
+/* Buscador */
+.search-box {
+  min-width: 220px;
+}
+
+.ig-input-addon {
+  background-color: var(--ig-surface-elevated);
+  border-color: var(--ig-border);
+  color: var(--ig-text-muted);
+}
+
+.ig-search-input {
+  background-color: var(--ig-surface);
+  border-color: var(--ig-border);
+  color: var(--ig-text);
+}
+
+.ig-search-input:focus {
+  background-color: var(--ig-surface-elevated);
+  border-color: var(--ig-primary);
+  color: var(--ig-text);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 17, 0.2);
+}
+
+/* Tabla de clasificación */
+.ig-standings-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ig-text);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+}
+
+.ig-standings-table thead th {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--ig-border);
+  font-weight: 600;
+}
+
+.ig-standings-table tbody td {
+  padding-block: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ig-row-highlight {
+  background: linear-gradient(90deg, rgba(255, 0, 17, 0.2), rgba(255, 0, 17, 0.04)) !important;
+}
+
+/* Indicadores de zona */
+.zone-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.zone-top-cell {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+}
+
+.zone-relegation-cell {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+.zone-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.zone-top {
+  background-color: #4ade80;
+}
+
+.zone-relegation {
+  background-color: #f87171;
+}
+
+/* Badges de racha */
+.form-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.form-v {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.form-e {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.form-d {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.chart-container {
+  position: relative;
+  height: 280px;
+}
