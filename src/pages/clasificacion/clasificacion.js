@@ -1,16 +1,16 @@
 // Datos de ejemplo de la clasificación (listos para conectar a la API)
 const standings = [
-  { pos: 1, team: 'Aor Distrito XV', pj: 4, g: 4, e: 0, p: 0, gf: 32, gc: 11, pts: 12, form: ['V', 'V', 'V', 'V'] },
-  { pos: 2, team: 'Inter Galaxia FS', pj: 4, g: 4, e: 0, p: 0, gf: 30, gc: 12, pts: 12, form: ['V', 'V', 'V', 'V'], isClub: true },
-  { pos: 3, team: 'Exploracione', pj: 4, g: 3, e: 0, p: 1, gf: 21, gc: 14, pts: 9, form: ['V', 'D', 'V', 'V'] },
-  { pos: 4, team: 'Racing San Blas', pj: 4, g: 2, e: 1, p: 1, gf: 18, gc: 16, pts: 7, form: ['E', 'V', 'D', 'V'] },
-  { pos: 5, team: 'Futbol Champagne', pj: 4, g: 2, e: 0, p: 2, gf: 15, gc: 17, pts: 6, form: ['D', 'V', 'D', 'V'] },
-  { pos: 6, team: 'Nueva Orleans', pj: 4, g: 1, e: 1, p: 2, gf: 12, gc: 19, pts: 4, form: ['D', 'E', 'V', 'D'] },
-  { pos: 7, team: 'Cultural Mayonesa', pj: 4, g: 0, e: 1, p: 3, gf: 10, gc: 24, pts: 1, form: ['D', 'D', 'E', 'D'] },
-  { pos: 8, team: 'Ratata CF', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 33, pts: 1, form: ['D', 'E', 'D', 'D'] },
-  { pos: 9, team: 'CDE Amet', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 33, pts: 1, form: ['D', 'E', 'D', 'D'] },
-  { pos: 10, team: 'Salken FC', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 33, pts: 1, form: ['D', 'E', 'D', 'D'] },
-  { pos: 11, team: 'Rayo Patio CF', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 33, pts: 1, form: ['D', 'E', 'D', 'D'] }
+  { pos: 1, team: 'Aor Distrito XV', pj: 4, g: 4, e: 0, p: 0, gf: 30, gc: 4, pts: 12, form: ['V', 'V', 'V', 'V'] },
+  { pos: 2, team: 'Inter Galaxia FS', pj: 5, g: 4, e: 0, p: 1, gf: 30, gc: 12, pts: 12, form: ['V', 'V', 'V', 'V', 'D'], isClub: true },
+  { pos: 3, team: 'Exploracione', pj: 5, g: 4, e: 0, p: 1, gf: 17, gc: 6, pts: 12, form: ['D', 'V', 'V', 'V', 'V'] },
+  { pos: 4, team: 'Racing San Blas', pj: 5, g: 3, e: 1, p: 1, gf: 15, gc: 7, pts: 10, form: ['E', 'D', 'V', 'V', 'V'] },
+  { pos: 5, team: 'Futbol Champagne', pj: 5, g: 3, e: 1, p: 1, gf: 20, gc: 15, pts: 10, form: ['E', 'V', 'V', 'D', 'V'] },
+  { pos: 6, team: 'Nueva Orleans', pj: 5, g: 2, e: 1, p: 2, gf: 12, gc: 18, pts: 7, form: ['D', 'D', 'V', 'V', 'E'] },
+  { pos: 7, team: 'Cultural Mayonesa', pj: 5, g: 2, e: 0, p: 3, gf: 14, gc: 13, pts: 6, form: ['V', 'V', 'D', 'D'] },
+  { pos: 8, team: 'Ratata CF', pj: 4, g: 1, e: 0, p: 3, gf: 5, gc: 13, pts: 3, form: ['V', 'D', 'D', 'D'] },
+  { pos: 9, team: 'CDE Amet', pj: 4, g: 1, e: 0, p: 3, gf: 6, gc: 15, pts: 3, form: ['D', 'V', 'D', 'D'] },
+  { pos: 10, team: 'Salken FC', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 16, pts: 1, form: ['D', 'D', 'D', 'E'] },
+  { pos: 11, team: 'Rayo Patio CF', pj: 6, g: 0, e: 0, p: 6, gf: 5, gc: 43, pts: 0, form: ['D', 'D', 'D', 'D', 'D', 'D'] }
 ];
 
 let standingsChartInstance = null;
@@ -66,7 +66,7 @@ function renderTable(rows) {
 
       let zoneClass = '';
       if (row.pos <= 2) zoneClass = 'zone-top-cell';
-      else if (row.pos >= 7) zoneClass = 'zone-relegation-cell';
+      else if (row.pos >= 10) zoneClass = 'zone-relegation-cell';
 
       return `
         <tr class="${row.isClub ? 'ig-row-highlight' : ''} standing-row">

@@ -42,3 +42,60 @@ ProyectoInterGalaxia_web/
 - **Noticias / Crónicas y Comentarios:** Listado paginado con comentarios/mensajes de ánimo (`GET` paginado + `POST`/`PUT`/`DELETE` con body).
 - **Comparador de Jugadores:** Enfrentar métricas de 2 jugadores en un gráfico de radar.
 - **Hazte Socio / Quinteto Ideal:** Alta/gestión de abono o elección del 5 titular de fútbol sala.
+
+
+## Endpoints posibles 
+GET /api/club/resumen — KPIs del Home (posición, puntos, goles, victorias y próximo partido).
+
+  
+GET /api/jugadores?page=0&size=8&posicion=... — Listado paginado de la plantilla con filtro opcional por posición.
+
+  
+GET /api/jugadores/{id} — Ficha y métricas radar de un jugador (para el modal de Plantilla).
+
+  
+GET /api/jugadores/rankings — Top goleadores, asistentes y tarjetas (Home y Plantilla).
+
+  
+GET /api/clasificacion?search=... — Tabla de la liga con buscador por nombre (Top 4 en Home y completa en Clasificación).
+
+  
+GET /api/partidos?page=0&size=8&jornada=...&estado=...&soloClub=... — Calendario paginado con filtros.
+
+  
+GET /api/partidos/{id} — Detalle y goleadores de un partido jugado (para el modal de Calendario).
+
+  
+GET /api/galeria?page=0&size=6&tipo=... — Fotos y vídeos paginados con filtro por tipo (photo / video).
+
+  
+DELETE /api/galeria/{id} — Eliminar un elemento multimedia de la galería.
+
+  
+DELETE /api/jugadores/{id} — Dar de baja a un jugador de la plantilla.
+
+  
+Peticiones CON body (7)
+
+  
+
+  
+POST /api/jugadores — Añadir un nuevo jugador a la plantilla.
+
+  
+PUT /api/jugadores/{id} — Modificar todos los datos de un jugador.
+
+  
+PATCH /api/jugadores/{id}/estadisticas — Actualizar goles, asistencias o tarjetas tras un partido.
+
+  
+POST /api/partidos — Crear un nuevo encuentro en el calendario.
+
+  
+PATCH /api/partidos/{id}/resultado — Registrar el marcador y los goleadores de un partido ya jugado.
+
+  
+POST /api/galeria — Añadir una nueva foto o vídeo de partido a la galería.
+
+  
+POST /api/partidos/{id}/mvp — Registrar el voto de MVP de la jornada (o PUT /api/clasificacion/{id} para actualizar los datos de un equipo).

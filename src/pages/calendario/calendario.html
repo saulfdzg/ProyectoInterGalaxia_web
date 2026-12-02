@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InterGalaxia FS | Calendario</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./calendario.css" />
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../home/home.html">
+                    <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="68"
+                        height="68" class="object-fit-contain navbar-logo">
+                    <span>Inter Galaxia <span class="text-primary">FS</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../home/home.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../plantilla/plantilla.html">Plantilla</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../clasificacion/clasificacion.html">Clasificación</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="./calendario.html">Calendario</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="../galeria/galeria.html"
+                            class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2">
+                            <i data-lucide="images" width="16" height="16"></i>
+                            <span>Galería</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <!-- Cabecera y filtros -->
+            <section class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+                <div>
+                    <span class="badge text-bg-primary mb-2">Liga Municipal · Temporada 2026/27</span>
+                    <h1 class="display-6 fw-bold mb-1">Calendario de Liga</h1>
+                    <p class="text-muted mb-0">Todos los partidos de la competición, resultados disputados y próximas
+                        jornadas.</p>
+                </div>
+
+                <!-- Controles de filtro -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <select class="form-select form-select-sm ig-select" id="round-filter"
+                        aria-label="Filtrar por jornada">
+                        <option value="all">Todas las jornadas</option>
+                    </select>
+
+                    <div class="btn-group btn-group-sm status-filters" role="group" aria-label="Filtrar por estado">
+                        <button type="button" class="btn btn-primary active" data-status="all">Todos</button>
+                        <button type="button" class="btn btn-outline-secondary" data-status="played">Jugados</button>
+                        <button type="button" class="btn btn-outline-secondary" data-status="upcoming">Próximos</button>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1"
+                        id="only-club-btn" aria-pressed="false">
+                        <i data-lucide="shield" width="14" height="14"></i>
+                        <span>Solo Inter Galaxia</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Listado de jornadas y partidos -->
+            <section id="calendar-container" class="d-flex flex-column gap-4"></section>
+        </div>
+    </main>
+
+    <!-- Modal de detalle de partido jugado -->
+    <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="matchModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <div>
+                        <span class="badge text-bg-primary mb-1" id="matchModalRound">Jornada</span>
+                        <h2 class="modal-title h5 fw-bold mb-0" id="matchModalTitle">Detalle del Partido</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4" id="matchModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ig-footer mt-auto py-4 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row g-4 align-items-center justify-content-between">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../../assets/images/EscudoInterG.png" alt="Escudo de InterGalaxia FS" width="48"
+                            height="48" class="object-fit-contain">
+                        <div>
+                            <p class="fw-bold mb-0">Inter Galaxia <span class="text-primary">FS</span></p>
+                            <small class="text-muted">Equipo de Fútbol Sala · Fundado el 23/09/2026</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="d-flex flex-wrap justify-content-md-end gap-3 gap-md-4">
+                        <a href="mailto:intergalaxia@gmail.com"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
+                            <span>intergalaxia@gmail.com</span>
+                        </a>
+
+                        <a href="https://instagram.com/inter_galaxia_" target="_blank" rel="noopener noreferrer"
+                            class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i data-lucide="instagram" width="18" height="18" class="text-primary"></i>
+                            <span>@inter_galaxia_</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3 border-secondary border-opacity-25" />
+
+            <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+                <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
+                <span class="d-inline-flex align-items-center gap-1">
+                    <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>
+                    <span>Temporada 2026/27 · Pabellón Municipal</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Librerías externas -->
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="../../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+
+    <!-- Lógica propia de la página -->
+    <script type="module" src="./calendario.js"></script>
+</body>
+
+</html>
