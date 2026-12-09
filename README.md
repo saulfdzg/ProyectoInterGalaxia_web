@@ -65,7 +65,7 @@ ProyectoInterGalaxia_web/
 - **Integración con Bootstrap 5**: sobrescritura de `--bs-primary`, `--bs-primary-rgb`, `--bs-body-bg`, `.btn-primary` y `.btn-outline-primary`.
 - **Layout común**:
   - `<header>` fijo (`sticky-top`) con el escudo del equipo (`68×68`), enlaces a Inicio, Plantilla, Clasificación, Calendario y acceso destacado a Galería.
-  - `<footer>` compartido (`.ig-footer`) con escudo, correo de contacto (`intergalaxiafs@gmail.com`), Instagram (`@intergalaxiafs`) y datos de temporada.
+  - `<footer>` compartido (`.ig-footer`) con escudo, correo de contacto (`intergalaxia@gmail.com`), Instagram (`@inter_galaxia_`) y datos de temporada.
 
 ---
 

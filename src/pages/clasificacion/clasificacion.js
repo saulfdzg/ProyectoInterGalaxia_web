@@ -1,40 +1,33 @@
-// Datos de ejemplo de la clasificación (listos para conectar a la API)
-const standings = [
-  { pos: 1, team: 'Aor Distrito XV', pj: 4, g: 4, e: 0, p: 0, gf: 30, gc: 4, pts: 12, form: ['V', 'V', 'V', 'V'] },
-  { pos: 2, team: 'Inter Galaxia FS', pj: 5, g: 4, e: 0, p: 1, gf: 30, gc: 12, pts: 12, form: ['V', 'V', 'V', 'V', 'D'], isClub: true },
-  { pos: 3, team: 'Exploracione', pj: 5, g: 4, e: 0, p: 1, gf: 17, gc: 6, pts: 12, form: ['D', 'V', 'V', 'V', 'V'] },
-  { pos: 4, team: 'Racing San Blas', pj: 5, g: 3, e: 1, p: 1, gf: 15, gc: 7, pts: 10, form: ['E', 'D', 'V', 'V', 'V'] },
-  { pos: 5, team: 'Futbol Champagne', pj: 5, g: 3, e: 1, p: 1, gf: 20, gc: 15, pts: 10, form: ['E', 'V', 'V', 'D', 'V'] },
-  { pos: 6, team: 'Nueva Orleans', pj: 5, g: 2, e: 1, p: 2, gf: 12, gc: 18, pts: 7, form: ['D', 'D', 'V', 'V', 'E'] },
-  { pos: 7, team: 'Cultural Mayonesa', pj: 5, g: 2, e: 0, p: 3, gf: 14, gc: 13, pts: 6, form: ['V', 'V', 'D', 'D'] },
-  { pos: 8, team: 'Ratata CF', pj: 4, g: 1, e: 0, p: 3, gf: 5, gc: 13, pts: 3, form: ['V', 'D', 'D', 'D'] },
-  { pos: 9, team: 'CDE Amet', pj: 4, g: 1, e: 0, p: 3, gf: 6, gc: 15, pts: 3, form: ['D', 'V', 'D', 'D'] },
-  { pos: 10, team: 'Salken FC', pj: 4, g: 0, e: 1, p: 3, gf: 8, gc: 16, pts: 1, form: ['D', 'D', 'D', 'E'] },
-  { pos: 11, team: 'Rayo Patio CF', pj: 6, g: 0, e: 0, p: 6, gf: 5, gc: 43, pts: 0, form: ['D', 'D', 'D', 'D', 'D', 'D'] }
-];
+import { getStandings } from '../../services/standingService.js';
 
 let standingsChartInstance = null;
 
-function initClasificacion() {
+async function initClasificacion() {
   if (window.lucide) {
     lucide.createIcons();
   }
 
-  renderClubSummary();
-  renderTable(standings);
-  renderPointsChart();
   setupSearch();
+
+  try {
+    const standings = await getStandings();
+    renderClubSummary(standings);
+    renderTable(standings);
+    renderPointsChart(standings);
+  } catch (error) {
+    console.error('Error cargando la clasificación:', error);
+  }
 }
 
-function renderClubSummary() {
-  const club = standings.find((item) => item.isClub);
+function renderClubSummary(standings) {
+  const club = standings.find((item) => item.club);
   if (!club) return;
 
-  const gd = club.gf - club.gc;
-  document.getElementById('club-rank').textContent = `${club.pos}º`;
-  document.getElementById('club-points').textContent = club.pts;
+  const gd = club.goalDifference;
+  document.getElementById('club-rank').textContent = `${club.position}º`;
+  document.getElementById('club-points').textContent = club.points;
   document.getElementById('club-gd').textContent = gd >= 0 ? `+${gd}` : gd;
-  document.getElementById('club-gf').textContent = club.gf;
+  document.getElementById('club-gf').textContent = club.goalsFor;
 }
 
 function renderFormBadges(form) {
@@ -61,32 +54,32 @@ function renderTable(rows) {
 
   tbody.innerHTML = rows
     .map((row) => {
-      const gd = row.gf - row.gc;
+      const gd = row.goalDifference;
       const gdText = gd > 0 ? `+${gd}` : gd;
 
       let zoneClass = '';
-      if (row.pos <= 2) zoneClass = 'zone-top-cell';
-      else if (row.pos >= 10) zoneClass = 'zone-relegation-cell';
+      if (row.position <= 2) zoneClass = 'zone-top-cell';
+      else if (row.position >= 10) zoneClass = 'zone-relegation-cell';
 
       return `
-        <tr class="${row.isClub ? 'ig-row-highlight' : ''} standing-row">
+        <tr class="${row.club ? 'ig-row-highlight' : ''} standing-row">
           <td class="ps-4">
-            <span class="zone-badge ${zoneClass}">${row.pos}</span>
+            <span class="zone-badge ${zoneClass}">${row.position}</span>
           </td>
-          <td class="${row.isClub ? 'fw-bold text-primary' : 'fw-semibold'}">
+          <td class="${row.club ? 'fw-bold text-primary' : 'fw-semibold'}">
             ${row.team}
           </td>
-          <td class="text-center">${row.pj}</td>
-          <td class="text-center">${row.g}</td>
-          <td class="text-center">${row.e}</td>
-          <td class="text-center">${row.p}</td>
-          <td class="text-center">${row.gf}</td>
-          <td class="text-center">${row.gc}</td>
+          <td class="text-center">${row.played}</td>
+          <td class="text-center">${row.won}</td>
+          <td class="text-center">${row.drawn}</td>
+          <td class="text-center">${row.lost}</td>
+          <td class="text-center">${row.goalsFor}</td>
+          <td class="text-center">${row.goalsAgainst}</td>
           <td class="text-center">${gdText}</td>
           <td class="text-center d-none d-md-table-cell">
             <div class="d-inline-flex gap-1">${renderFormBadges(row.form)}</div>
           </td>
-          <td class="text-end pe-4 fw-bold ${row.isClub ? 'text-primary' : ''}">${row.pts}</td>
+          <td class="text-end pe-4 fw-bold ${row.club ? 'text-primary' : ''}">${row.points}</td>
         </tr>
       `;
     })
@@ -101,7 +94,7 @@ function renderTable(rows) {
   }
 }
 
-function renderPointsChart() {
+function renderPointsChart(standings) {
   const canvas = document.getElementById('standingsChart');
   if (!canvas || !window.Chart) return;
 
@@ -116,9 +109,9 @@ function renderPointsChart() {
       datasets: [
         {
           label: 'Puntos',
-          data: standings.map((s) => s.pts),
+          data: standings.map((s) => s.points),
           backgroundColor: standings.map((s) =>
-            s.isClub ? 'rgba(255, 0, 17, 0.85)' : 'rgba(161, 161, 170, 0.45)'
+            s.club ? 'rgba(255, 0, 17, 0.85)' : 'rgba(161, 161, 170, 0.45)'
           ),
           borderRadius: 6
         }
@@ -149,12 +142,13 @@ function setupSearch() {
   const input = document.getElementById('team-search');
   if (!input) return;
 
-  input.addEventListener('input', () => {
-    const query = input.value.trim().toLowerCase();
-    const filtered = standings.filter((row) =>
-      row.team.toLowerCase().includes(query)
-    );
-    renderTable(filtered);
+  input.addEventListener('input', async () => {
+    try {
+      const filtered = await getStandings(input.value);
+      renderTable(filtered);
+    } catch (error) {
+      console.error('Error buscando equipos:', error);
+    }
   });
 }
 
