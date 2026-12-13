@@ -82,3 +82,27 @@
   color: var(--ig-text);
   border: 1px solid var(--ig-border);
 }
+
+.match-action-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--ig-border);
+  color: var(--ig-text-muted);
+}
+
+.match-action-btn:hover {
+  color: var(--ig-text);
+  border-color: rgba(255, 0, 17, 0.55);
+  background: rgba(255, 0, 17, 0.18);
+}
+
+.mvp-vote-item {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ig-border);
+}

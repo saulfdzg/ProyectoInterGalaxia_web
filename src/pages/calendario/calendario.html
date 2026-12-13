@@ -88,15 +88,25 @@
                         <i data-lucide="shield" width="14" height="14"></i>
                         <span>Solo Inter Galaxia</span>
                     </button>
+
+                    <button type="button"
+                        class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1"
+                        id="add-match-btn">
+                        <i data-lucide="calendar-plus" width="14" height="14"></i>
+                        <span>Añadir partido</span>
+                    </button>
                 </div>
             </section>
 
             <!-- Listado de jornadas y partidos -->
             <section id="calendar-container" class="d-flex flex-column gap-4"></section>
+
+            <!-- Paginación de calendario -->
+            <div id="calendar-pagination" class="mt-4"></div>
         </div>
     </main>
 
-    <!-- Modal de detalle de partido jugado -->
+    <!-- Modal de detalle de partido jugado + votación MVP -->
     <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="matchModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content ig-modal-content">
@@ -109,6 +119,117 @@
                         aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4" id="matchModalBody"></div>
+                <div class="modal-footer border-secondary border-opacity-25 justify-content-between">
+                    <button type="button" class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-1" id="modal-edit-result-btn">
+                        <i data-lucide="trophy" width="14" height="14"></i>
+                        <span>Editar resultado</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal crear / editar partido -->
+    <div class="modal fade" id="matchFormModal" tabindex="-1" aria-labelledby="matchFormModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <form id="match-form">
+                    <div class="modal-header border-secondary border-opacity-25">
+                        <h2 class="modal-title h5 fw-bold mb-0" id="matchFormModalTitle">Nuevo partido</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="match-form-id" />
+                        <div class="row g-3">
+                            <div class="col-sm-4">
+                                <label for="match-round" class="form-label small text-muted">Jornada</label>
+                                <input type="number" class="form-control ig-form-control" id="match-round" min="1" required />
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="match-date" class="form-label small text-muted">Fecha</label>
+                                <input type="date" class="form-control ig-form-control" id="match-date" required />
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="match-time" class="form-label small text-muted">Hora</label>
+                                <input type="time" class="form-control ig-form-control" id="match-time" required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="match-home" class="form-label small text-muted">Equipo Local</label>
+                                <input type="text" class="form-control ig-form-control" id="match-home" required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="match-away" class="form-label small text-muted">Equipo Visitante</label>
+                                <input type="text" class="form-control ig-form-control" id="match-away" required />
+                            </div>
+                            <div class="col-12">
+                                <label for="match-venue" class="form-label small text-muted">Pabellón / Campo</label>
+                                <input type="text" class="form-control ig-form-control" id="match-venue" placeholder="Pabellón Municipal" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar partido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal registrar / editar resultado del partido -->
+    <div class="modal fade" id="matchResultModal" tabindex="-1" aria-labelledby="matchResultModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <form id="match-result-form">
+                    <div class="modal-header border-secondary border-opacity-25">
+                        <div>
+                            <h2 class="modal-title h5 fw-bold mb-0" id="matchResultModalTitle">Registrar resultado</h2>
+                            <small class="text-muted" id="match-result-teams"></small>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="match-result-id" />
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="match-home-score" class="form-label small text-muted" id="match-home-score-label">Goles Local</label>
+                                <input type="number" class="form-control ig-form-control" id="match-home-score" min="0" required />
+                            </div>
+                            <div class="col-6">
+                                <label for="match-away-score" class="form-label small text-muted" id="match-away-score-label">Goles Visitante</label>
+                                <input type="number" class="form-control ig-form-control" id="match-away-score" min="0" required />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="match-scorers" class="form-label small text-muted">Goleadores (uno por línea o separados por coma)</label>
+                            <textarea class="form-control ig-form-control" id="match-scorers" rows="3" placeholder="Martín (2)&#10;Saúl (1)"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar resultado</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal confirmar eliminación de partido -->
+    <div class="modal fade" id="deleteMatchModal" tabindex="-1" aria-labelledby="deleteMatchModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h2 class="modal-title h6 fw-bold mb-0" id="deleteMatchModalTitle">Eliminar partido</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small mb-0">¿Seguro que quieres eliminar el partido <strong id="delete-match-label"></strong>?</p>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="confirm-delete-match-btn">Eliminar</button>
+                </div>
             </div>
         </div>
     </div>

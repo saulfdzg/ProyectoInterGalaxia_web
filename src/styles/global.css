@@ -138,3 +138,46 @@ svg.lucide {
   color: var(--ig-text);
   transform: translateY(-1px);
 }
+
+/* Formularios oscuros y paginación compartida */
+.ig-form-control,
+.ig-form-select {
+  background-color: var(--ig-surface-elevated);
+  border-color: var(--ig-border);
+  color: var(--ig-text);
+}
+
+.ig-form-control:focus,
+.ig-form-select:focus {
+  background-color: var(--ig-surface-elevated);
+  border-color: var(--ig-primary);
+  color: var(--ig-text);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 17, 0.2);
+}
+
+.ig-form-control::placeholder {
+  color: var(--ig-text-muted);
+}
+
+.ig-pagination .page-link {
+  background-color: var(--ig-surface);
+  border-color: var(--ig-border);
+  color: var(--ig-text-muted);
+}
+
+.ig-pagination .page-link:hover {
+  background-color: var(--ig-surface-elevated);
+  border-color: rgba(255, 0, 17, 0.45);
+  color: var(--ig-text);
+}
+
+.ig-pagination .page-item.active .page-link {
+  background-color: var(--ig-primary);
+  border-color: var(--ig-primary);
+  color: #fff;
+}
+
+.ig-pagination .page-item.disabled .page-link {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: rgba(161, 161, 170, 0.4);
+}

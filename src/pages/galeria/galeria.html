@@ -47,8 +47,8 @@
                     </ul>
 
                     <div class="d-flex align-items-center gap-2">
-                        <a href="./galeria.html"
-                            class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2" aria-current="page">
+                        <a href="./galeria.html" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2"
+                            aria-current="page">
                             <i data-lucide="images" width="16" height="16"></i>
                             <span>Galería</span>
                         </a>
@@ -68,14 +68,22 @@
                     <p class="text-muted mb-0">Fotos de los encuentros, entrenamientos y vídeos de los partidos.</p>
                 </div>
 
-                <!-- Filtros por tipo -->
-                <div class="btn-group gallery-filters" role="group" aria-label="Filtrar galería">
-                    <button type="button" class="btn btn-primary active" data-filter="all">Todos</button>
-                    <button type="button" class="btn btn-outline-secondary" data-filter="photo">
-                        <i data-lucide="image" width="16" height="16" class="me-1"></i>Fotos
-                    </button>
-                    <button type="button" class="btn btn-outline-secondary" data-filter="video">
-                        <i data-lucide="video" width="16" height="16" class="me-1"></i>Vídeos
+                <!-- Filtros por tipo y botón añadir -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="btn-group gallery-filters" role="group" aria-label="Filtrar galería">
+                        <button type="button" class="btn btn-primary active" data-filter="all">Todos</button>
+                        <button type="button" class="btn btn-outline-secondary" data-filter="photo">
+                            <i data-lucide="image" width="16" height="16" class="me-1"></i>Fotos
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" data-filter="video">
+                            <i data-lucide="video" width="16" height="16" class="me-1"></i>Vídeos
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2"
+                        id="add-gallery-btn">
+                        <i data-lucide="plus" width="16" height="16"></i>
+                        <span>Añadir foto/vídeo</span>
                     </button>
                 </div>
             </section>
@@ -87,8 +95,7 @@
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
                         data-bs-target="#mediaModal" data-media-type="video"
                         data-title="Resumen Jornada 4 · Inter Galaxia FS vs Rayo Futsal"
-                        data-meta="Jornada 4 · Victoria 5-3"
-                        data-src="">
+                        data-meta="Jornada 4 · Victoria 5-3" data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
                                 <span class="play-badge mb-2">
@@ -110,10 +117,8 @@
                 <!-- Tarjeta Foto 1 -->
                 <div class="col-md-6 col-lg-4 gallery-item" data-type="photo">
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
-                        data-bs-target="#mediaModal" data-media-type="photo"
-                        data-title="Foto oficial de la plantilla"
-                        data-meta="Pretemporada 2026/27 · Pabellón Municipal"
-                        data-src="">
+                        data-bs-target="#mediaModal" data-media-type="photo" data-title="Foto oficial de la plantilla"
+                        data-meta="Pretemporada 2026/27 · Pabellón Municipal" data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
                                 <i data-lucide="camera" width="32" height="32" class="text-primary mb-2"></i>
@@ -133,10 +138,8 @@
                 <!-- Tarjeta Vídeo 2 -->
                 <div class="col-md-6 col-lg-4 gallery-item" data-type="video">
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
-                        data-bs-target="#mediaModal" data-media-type="video"
-                        data-title="Golazo de falta · Jornada 3"
-                        data-meta="Jornada 3 · Deportivo Norte vs Inter Galaxia FS"
-                        data-src="">
+                        data-bs-target="#mediaModal" data-media-type="video" data-title="Golazo de falta · Jornada 3"
+                        data-meta="Jornada 3 · Deportivo Norte vs Inter Galaxia FS" data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
                                 <span class="play-badge mb-2">
@@ -159,8 +162,7 @@
                 <div class="col-md-6 col-lg-4 gallery-item" data-type="photo">
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
                         data-bs-target="#mediaModal" data-media-type="photo"
-                        data-title="Celebración tras el pitido final"
-                        data-meta="Jornada 2 · Pabellón Municipal"
+                        data-title="Celebración tras el pitido final" data-meta="Jornada 2 · Pabellón Municipal"
                         data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
@@ -181,10 +183,8 @@
                 <!-- Tarjeta Foto 3 -->
                 <div class="col-md-6 col-lg-4 gallery-item" data-type="photo">
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
-                        data-bs-target="#mediaModal" data-media-type="photo"
-                        data-title="Entrenamiento semanal"
-                        data-meta="Sesión táctica · Martes"
-                        data-src="">
+                        data-bs-target="#mediaModal" data-media-type="photo" data-title="Entrenamiento semanal"
+                        data-meta="Sesión táctica · Martes" data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
                                 <i data-lucide="camera" width="32" height="32" class="text-primary mb-2"></i>
@@ -206,8 +206,7 @@
                     <article class="card gallery-card h-100" role="button" data-bs-toggle="modal"
                         data-bs-target="#mediaModal" data-media-type="video"
                         data-title="Paradas del portero · Jornada 1"
-                        data-meta="Jornada 1 · Atlético Sala vs Inter Galaxia FS"
-                        data-src="">
+                        data-meta="Jornada 1 · Atlético Sala vs Inter Galaxia FS" data-src="">
                         <div class="gallery-thumb ratio ratio-16x9">
                             <div class="thumb-placeholder d-flex flex-column align-items-center justify-content-center">
                                 <span class="play-badge mb-2">
@@ -226,6 +225,9 @@
                     </article>
                 </div>
             </section>
+
+            <!-- Paginación de galería -->
+            <div id="gallery-pagination" class="mt-4"></div>
         </div>
     </main>
 
@@ -243,6 +245,92 @@
                 </div>
                 <div class="modal-body p-0" id="mediaModalBody">
                     <!-- Se rellena dinámicamente desde galeria.js -->
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25 justify-content-between">
+                    <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1"
+                        id="modal-delete-gallery-btn">
+                        <i data-lucide="trash-2" width="14" height="14"></i>
+                        <span>Eliminar elemento</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal añadir foto o vídeo -->
+    <div class="modal fade" id="galleryFormModal" tabindex="-1" aria-labelledby="galleryFormModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <form id="gallery-form">
+                    <div class="modal-header border-secondary border-opacity-25">
+                        <h2 class="modal-title h5 fw-bold mb-0" id="galleryFormModalTitle">Añadir a la galería</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-sm-4">
+                                <label for="gallery-type" class="form-label small text-muted">Tipo</label>
+                                <select class="form-select ig-form-select" id="gallery-type" required>
+                                    <option value="PHOTO">Foto</option>
+                                    <option value="VIDEO">Vídeo</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-8">
+                                <label for="gallery-title" class="form-label small text-muted">Título</label>
+                                <input type="text" class="form-control ig-form-control" id="gallery-title" required />
+                            </div>
+                            <div class="col-12">
+                                <label for="gallery-subtitle" class="form-label small text-muted">Subtítulo /
+                                    Jornada</label>
+                                <input type="text" class="form-control ig-form-control" id="gallery-subtitle"
+                                    placeholder="Jornada 5 · Victoria 4-2" required />
+                            </div>
+                            <div class="col-12">
+                                <label for="gallery-description" class="form-label small text-muted">Descripción</label>
+                                <textarea class="form-control ig-form-control" id="gallery-description" rows="2"
+                                    required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="gallery-path" class="form-label small text-muted">Ruta o URL del
+                                    archivo</label>
+                                <input type="text" class="form-control ig-form-control" id="gallery-path"
+                                    placeholder="/media/resumen-j5.mp4 o https://..." required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Añadir a galería</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal confirmar eliminación de elemento multimedia -->
+    <div class="modal fade" id="deleteGalleryModal" tabindex="-1" aria-labelledby="deleteGalleryModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h2 class="modal-title h6 fw-bold mb-0" id="deleteGalleryModalTitle">Eliminar elemento</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small mb-0">¿Seguro que quieres eliminar <strong id="delete-gallery-title"></strong> de la
+                        galería?</p>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger btn-sm"
+                        id="confirm-delete-gallery-btn">Eliminar</button>
                 </div>
             </div>
         </div>
@@ -268,7 +356,7 @@
                         <a href="mailto:intergalaxia@gmail.com"
                             class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
                             <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
-                            <span>intergalaxiafs@gmail.com</span>
+                            <span>intergalaxia@gmail.com</span>
                         </a>
 
                         <a href="https://instagram.com/inter_galaxia_" target="_blank" rel="noopener noreferrer"
@@ -282,7 +370,8 @@
 
             <hr class="my-3 border-secondary border-opacity-25" />
 
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+            <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
                 <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
                 <span class="d-inline-flex align-items-center gap-1">
                     <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>

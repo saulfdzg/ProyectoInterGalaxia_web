@@ -49,6 +49,34 @@
   line-height: 1;
 }
 
+.player-card-actions {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 2;
+}
+
+.player-action-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  background: rgba(15, 15, 19, 0.78);
+  border: 1px solid var(--ig-border);
+  color: var(--ig-text-muted);
+}
+
+.player-action-btn:hover {
+  color: var(--ig-text);
+  border-color: rgba(255, 0, 17, 0.55);
+  background: rgba(255, 0, 17, 0.2);
+}
+
 .player-avatar {
   width: 78px;
   height: 78px;

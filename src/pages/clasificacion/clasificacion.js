@@ -1,4 +1,5 @@
 import { getStandings } from '../../services/standingService.js';
+import { escapeHtml, showToast } from '../../utils/uiHelpers.js';
 
 let standingsChartInstance = null;
 
@@ -16,6 +17,7 @@ async function initClasificacion() {
     renderPointsChart(standings);
   } catch (error) {
     console.error('Error cargando la clasificación:', error);
+    showToast(error.message || 'No se pudo cargar la clasificación', 'danger');
   }
 }
 
@@ -67,7 +69,7 @@ function renderTable(rows) {
             <span class="zone-badge ${zoneClass}">${row.position}</span>
           </td>
           <td class="${row.club ? 'fw-bold text-primary' : 'fw-semibold'}">
-            ${row.team}
+            ${escapeHtml(row.team)}
           </td>
           <td class="text-center">${row.played}</td>
           <td class="text-center">${row.won}</td>
@@ -148,6 +150,7 @@ function setupSearch() {
       renderTable(filtered);
     } catch (error) {
       console.error('Error buscando equipos:', error);
+      showToast(error.message || 'Error al buscar equipos', 'danger');
     }
   });
 }

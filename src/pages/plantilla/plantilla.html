@@ -65,20 +65,32 @@
                 <div>
                     <span class="badge text-bg-primary mb-2">Temporada 2026/27 · Fútbol Sala</span>
                     <h1 class="display-6 fw-bold mb-1">Plantilla y Estadísticas</h1>
-                    <p class="text-muted mb-0">Jugadores del club, dorsales, rendimiento individual y rankings de la temporada.</p>
+                    <p class="text-muted mb-0">Jugadores del club, dorsales, rendimiento individual y rankings de la
+                        temporada.</p>
                 </div>
 
-                <div class="btn-group flex-wrap squad-filters" role="group" aria-label="Filtrar por posición">
-                    <button type="button" class="btn btn-primary active" data-position="all">Todos</button>
-                    <button type="button" class="btn btn-outline-secondary" data-position="Portero">Porteros</button>
-                    <button type="button" class="btn btn-outline-secondary" data-position="Cierre">Cierres</button>
-                    <button type="button" class="btn btn-outline-secondary" data-position="Ala">Alas</button>
-                    <button type="button" class="btn btn-outline-secondary" data-position="Pívot">Pívots</button>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="btn-group flex-wrap squad-filters" role="group" aria-label="Filtrar por posición">
+                        <button type="button" class="btn btn-primary active" data-position="all">Todos</button>
+                        <button type="button" class="btn btn-outline-secondary"
+                            data-position="Portero">Porteros</button>
+                        <button type="button" class="btn btn-outline-secondary" data-position="Cierre">Cierres</button>
+                        <button type="button" class="btn btn-outline-secondary" data-position="Ala">Alas</button>
+                        <button type="button" class="btn btn-outline-secondary" data-position="Pívot">Pívots</button>
+                    </div>
+                    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2"
+                        id="add-player-btn">
+                        <i data-lucide="user-plus" width="16" height="16"></i>
+                        <span>Añadir jugador</span>
+                    </button>
                 </div>
             </section>
 
             <!-- Grid de jugadores (se renderiza desde plantilla.js) -->
-            <section class="row g-4 mb-5" id="players-grid"></section>
+            <section class="row g-4 mb-4" id="players-grid"></section>
+
+            <!-- Paginación de plantilla -->
+            <div id="players-pagination" class="mb-5"></div>
 
             <!-- Rankings y gráfico comparativo -->
             <section class="pt-3">
@@ -168,6 +180,183 @@
                         </div>
                     </div>
                 </div>
+                <div class="modal-footer border-secondary border-opacity-25 justify-content-between flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1"
+                        id="modal-delete-player-btn">
+                        <i data-lucide="trash-2" width="15" height="15"></i>
+                        <span>Eliminar</span>
+                    </button>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button"
+                            class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-1"
+                            id="modal-stats-player-btn">
+                            <i data-lucide="plus-circle" width="15" height="15"></i>
+                            <span>Sumar estadísticas</span>
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1"
+                            id="modal-edit-player-btn">
+                            <i data-lucide="pencil" width="15" height="15"></i>
+                            <span>Editar jugador</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal crear / editar jugador -->
+    <div class="modal fade" id="playerFormModal" tabindex="-1" aria-labelledby="playerFormModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <form id="player-form">
+                    <div class="modal-header border-secondary border-opacity-25">
+                        <h2 class="modal-title h5 fw-bold mb-0" id="playerFormModalTitle">Nuevo jugador</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="player-form-id" />
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="player-firstName" class="form-label small text-muted">Nombre</label>
+                                <input type="text" class="form-control ig-form-control" id="player-firstName"
+                                    required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="player-lastName" class="form-label small text-muted">Apellidos</label>
+                                <input type="text" class="form-control ig-form-control" id="player-lastName" required />
+                            </div>
+                            <div class="col-sm-5">
+                                <label for="player-dorsal" class="form-label small text-muted">Dorsal</label>
+                                <input type="number" class="form-control ig-form-control" id="player-dorsal" min="1"
+                                    max="99" required />
+                            </div>
+                            <div class="col-sm-7">
+                                <label for="player-position" class="form-label small text-muted">Posición</label>
+                                <select class="form-select ig-form-select" id="player-position" required>
+                                    <option value="PORTERO">Portero</option>
+                                    <option value="CIERRE">Cierre</option>
+                                    <option value="ALA" selected>Ala</option>
+                                    <option value="PIVOT">Pívot</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 pt-2">
+                                <span class="d-block small text-muted mb-2">Valoración radar (0 - 100)</span>
+                                <div class="row g-2">
+                                    <div class="col">
+                                        <label for="rating-goals" class="form-label small text-muted mb-1">Goles</label>
+                                        <input type="number" class="form-control form-control-sm ig-form-control"
+                                            id="rating-goals" min="0" max="100" value="70" required />
+                                    </div>
+                                    <div class="col">
+                                        <label for="rating-assists"
+                                            class="form-label small text-muted mb-1">Asist.</label>
+                                        <input type="number" class="form-control form-control-sm ig-form-control"
+                                            id="rating-assists" min="0" max="100" value="70" required />
+                                    </div>
+                                    <div class="col">
+                                        <label for="rating-defense"
+                                            class="form-label small text-muted mb-1">Defensa</label>
+                                        <input type="number" class="form-control form-control-sm ig-form-control"
+                                            id="rating-defense" min="0" max="100" value="70" required />
+                                    </div>
+                                    <div class="col">
+                                        <label for="rating-shots" class="form-label small text-muted mb-1">Tiros</label>
+                                        <input type="number" class="form-control form-control-sm ig-form-control"
+                                            id="rating-shots" min="0" max="100" value="70" required />
+                                    </div>
+                                    <div class="col">
+                                        <label for="rating-minutes"
+                                            class="form-label small text-muted mb-1">Min.</label>
+                                        <input type="number" class="form-control form-control-sm ig-form-control"
+                                            id="rating-minutes" min="0" max="100" value="70" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm" id="player-form-submit">Guardar
+                            jugador</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal sumar estadísticas de partido al jugador -->
+    <div class="modal fade" id="playerStatsModal" tabindex="-1" aria-labelledby="playerStatsModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <form id="player-stats-form">
+                    <div class="modal-header border-secondary border-opacity-25">
+                        <div>
+                            <h2 class="modal-title h5 fw-bold mb-0" id="playerStatsModalTitle">Sumar estadísticas</h2>
+                            <small class="text-muted" id="player-stats-subtitle">Incrementa +1 partido jugado y suma los
+                                datos del encuentro</small>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="player-stats-id" />
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label for="stats-goals" class="form-label small text-muted">Goles</label>
+                                <input type="number" class="form-control ig-form-control" id="stats-goals" min="0"
+                                    value="0" required />
+                            </div>
+                            <div class="col-6">
+                                <label for="stats-assists" class="form-label small text-muted">Asistencias</label>
+                                <input type="number" class="form-control ig-form-control" id="stats-assists" min="0"
+                                    value="0" required />
+                            </div>
+                            <div class="col-6">
+                                <label for="stats-yellow" class="form-label small text-muted">Tarjetas Amarillas</label>
+                                <input type="number" class="form-control ig-form-control" id="stats-yellow" min="0"
+                                    value="0" required />
+                            </div>
+                            <div class="col-6">
+                                <label for="stats-red" class="form-label small text-muted">Tarjetas Rojas</label>
+                                <input type="number" class="form-control ig-form-control" id="stats-red" min="0"
+                                    value="0" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar estadísticas</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal confirmar eliminación de jugador -->
+    <div class="modal fade" id="deletePlayerModal" tabindex="-1" aria-labelledby="deletePlayerModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content ig-modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h2 class="modal-title h6 fw-bold mb-0" id="deletePlayerModalTitle">Eliminar jugador</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small mb-0">¿Seguro que quieres dar de baja a <strong id="delete-player-name"></strong> de
+                        la plantilla?</p>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="confirm-delete-player-btn">Eliminar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -192,7 +381,7 @@
                         <a href="mailto:intergalaxia@gmail.com"
                             class="ig-footer-link d-inline-flex align-items-center gap-2 text-decoration-none">
                             <i data-lucide="mail" width="18" height="18" class="text-primary"></i>
-                            <span>intergalaxiafs@gmail.com</span>
+                            <span>intergalaxia@gmail.com</span>
                         </a>
 
                         <a href="https://instagram.com/inter_galaxia_" target="_blank" rel="noopener noreferrer"
@@ -206,7 +395,8 @@
 
             <hr class="my-3 border-secondary border-opacity-25" />
 
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+            <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
                 <span>© 2026 Inter Galaxia FS. Todos los derechos reservados.</span>
                 <span class="d-inline-flex align-items-center gap-1">
                     <i data-lucide="map-pin" width="14" height="14" class="text-primary"></i>

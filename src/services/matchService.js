@@ -26,6 +26,19 @@ export function createMatch(match) {
   });
 }
 
+export function updateMatch(id, match) {
+  return apiRequest(`/partidos/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(match)
+  });
+}
+
+export function deleteMatch(id) {
+  return apiRequest(`/partidos/${id}`, {
+    method: 'DELETE'
+  });
+}
+
 export function recordMatchResult(id, result) {
   return apiRequest(`/partidos/${id}/resultado`, {
     method: 'PATCH',
