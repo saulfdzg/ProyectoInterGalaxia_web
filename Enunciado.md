@@ -1,7 +1,7 @@
 # Contexto de mi web
 Esta pagina web, trata de mi equipo de futbol sala. 
 
-En esta web, hay un apartado de plantilla, otro para ver la clasificacion, para ver los partidos y los datos de ese partido, Estadisticas de los jugadores, apartado de tienda (para las camisetas).
+En esta web, hay un apartado de plantilla, otro para ver la clasificacion, para ver los partidos y los datos de ese partido, Estadisticas de los jugadores
 
 # Stack Base
 la pagina web se desarrollara con html, css, js.

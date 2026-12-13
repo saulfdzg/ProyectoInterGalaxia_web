@@ -22,38 +22,36 @@ Dependencias declaradas en `package.json`:
 
 ```text
 ProyectoInterGalaxia_web/
+├── index.html
 ├── package.json
 ├── Cosas.md
 ├── Enunciado.md
+├── Guia_API_y_Servicios.md
+├── Guia_Defensa_Web.md
 ├── Guia_Librerias.md
 ├── README.md
 └── src/
     ├── assets/
     │   └── images/
-    │       └── EscudoInterG.png       # Escudo oficial del club
+    │       ├── EscudoInterG.png       # Escudo oficial del club
+    │       └── FotoEquipo3.jpeg       # Foto del equipo en portada
+    ├── services/                      # Capa HTTP (apiClient + servicios por recurso)
+    │   ├── apiClient.js
+    │   ├── clubService.js
+    │   ├── galleryService.js
+    │   ├── matchService.js
+    │   ├── playerService.js
+    │   └── standingService.js
+    ├── utils/
+    │   └── uiHelpers.js               # Notificaciones Toast, paginación y saneado HTML
     ├── styles/
     │   └── global.css                 # Tema negro/rojo, variables CSS, navbar y footer
     └── pages/
         ├── home/
-        │   ├── home.html
-        │   ├── home.css
-        │   └── home.js
         ├── plantilla/
-        │   ├── plantilla.html
-        │   ├── plantilla.css
-        │   └── plantilla.js
         ├── clasificacion/
-        │   ├── clasificacion.html
-        │   ├── clasificacion.css
-        │   └── clasificacion.js
         ├── calendario/
-        │   ├── calendario.html
-        │   ├── calendario.css
-        │   └── calendario.js
         └── galeria/
-            ├── galeria.html
-            ├── galeria.css
-            └── galeria.js
 ```
 
 ---
@@ -77,7 +75,8 @@ ProyectoInterGalaxia_web/
 - **Información destacada**: tabla **Top 4 · Clasificación** (con fila resaltada para Inter Galaxia FS) y **Top 3 · Plantilla** (Goleadores y Asistentes).
 
 ### Plantilla (`src/pages/plantilla/`)
-- **Filtros por posición**: *Todos*, *Porteros*, *Cierres*, *Alas* y *Pívots*.
+- **Filtros por posición y paginación**: *Todos*, *Porteros*, *Cierres*, *Alas* y *Pívots*, paginados de 8 en 8 desde la API.
+- **Gestión completa (CRUD + estadísticas)**: modales para crear jugador, editar datos/valoración radar, sumar estadísticas de partido (`+1 PJ`, goles, asistencias y tarjetas) y dar de baja.
 - **Tarjetas de jugadores**: dorsal de fondo, posición y mini-estadísticas (`PJ`, `Goles`, `Asist.`) con animación GSAP al cargar o filtrar.
 - **Modal de detalle (`#playerModal`)**: al hacer clic en cualquier jugador, muestra sus estadísticas completas junto a un gráfico **Radar** de Chart.js.
 - **Rankings y gráfico global**: listas de Goleadores, Asistentes, Participación/Tarjetas y un gráfico de barras comparativo de goles y asistencias por jugador.
@@ -89,13 +88,15 @@ ProyectoInterGalaxia_web/
 - **Gráfico de puntos**: gráfico de barras con Chart.js que resalta en rojo al equipo frente al resto de la liga.
 
 ### Calendario (`src/pages/calendario/`)
-- **Filtros combinables**: selector por **Jornada**, estado (*Todos*, *Jugados*, *Próximos*) y botón **Solo Inter Galaxia**.
-- **Listado por jornadas**: muestra todos los partidos de la liga agrupados por jornada, con marcador final en los encuentros disputados y `VS` + pendiente en los próximos.
-- **Modal de partido (`#matchModal`)**: permite consultar los datos y goleadores de los partidos ya jugados.
+- **Filtros combinables y paginación**: selector por **Jornada**, estado (*Todos*, *Jugados*, *Próximos*) y botón **Solo Inter Galaxia**, con paginación de 8 partidos por página.
+- **Gestión de partidos**: modales para crear partido, editar fecha/hora/equipos/pabellón, registrar o editar resultado + goleadores y eliminar partido.
+- **Listado por jornadas**: muestra los partidos agrupados por jornada, con marcador final en los encuentros disputados y `VS` en los próximos.
+- **Modal de partido (`#matchModal`)**: permite consultar los datos, goleadores, recuento de votos **MVP** y votar al MVP del partido.
 
 ### Galería (`src/pages/galeria/`)
-- **Filtros multimedia**: *Todos*, *Fotos* y *Vídeos*.
-- **Grid de tarjetas 16:9**: preparado con atributos `data-src` y `data-media-type` para enlazar fotografías y vídeos de los partidos.
+- **Filtros multimedia y paginación**: *Todos*, *Fotos* y *Vídeos*, paginados de 6 en 6 elementos.
+- **Gestión multimedia**: modal para añadir nuevas fotos o vídeos y confirmación para eliminar elementos.
+- **Grid de tarjetas 16:9**: muestra miniaturas de imagen cuando tienen ruta asignada o placeholder estilizado para vídeos.
 - **Modal visor (`#mediaModal`)**: amplía las fotografías o reproduce los vídeos en el propio modal, deteniendo la reproducción al cerrarlo.
 
 ---
@@ -112,11 +113,11 @@ ProyectoInterGalaxia_web/
 
 ---
 
-## 6. Arquitectura prevista para la API (Spring Boot)
+## 6. Integración con la API (Spring Boot)
 
-Actualmente los datos de prueba residen en los archivos JS de cada página (`plantilla.js`, `clasificacion.js`, `calendario.js`) y en el HTML inicial de `home.html`. La integración futura con el backend en Spring Boot (inicialmente respaldado por JSON y posteriormente por base de datos) contempla:
+El frontend consume los datos de la API en Spring Boot (`http://localhost:8080/api`) a través de `src/services/` (`apiClient.js` y servicios por recurso). Puedes consultar la guía detallada de endpoints, funciones y paginación en [Guia_API_y_Servicios.md](./Guia_API_y_Servicios.md) y la guía de estudio en [Guia_Defensa_Web.md](./Guia_Defensa_Web.md).
 
-- **Peticiones sin body (10)**:
+- **Peticiones sin body**:
   - `GET /api/club/resumen`
   - `GET /api/jugadores?page=0&size=8&posicion=...` *(paginado)*
   - `GET /api/jugadores/{id}`
@@ -127,11 +128,13 @@ Actualmente los datos de prueba residen en los archivos JS de cada página (`pla
   - `GET /api/galeria?page=0&size=6&tipo=...` *(paginado)*
   - `DELETE /api/galeria/{id}`
   - `DELETE /api/jugadores/{id}`
-- **Peticiones con body (7)**:
+  - `DELETE /api/partidos/{id}` *(añadido en `matchService.js` para borrado en Calendario)*
+- **Peticiones con body**:
   - `POST /api/jugadores`
   - `PUT /api/jugadores/{id}`
   - `PATCH /api/jugadores/{id}/estadisticas`
   - `POST /api/partidos`
+  - `PUT /api/partidos/{id}` *(añadido en `matchService.js` para edición general en Calendario)*
   - `PATCH /api/partidos/{id}/resultado`
   - `POST /api/galeria`
   - `POST /api/partidos/{id}/mvp`
