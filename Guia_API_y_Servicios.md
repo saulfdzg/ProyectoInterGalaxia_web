@@ -113,25 +113,27 @@ En el backend, la paginación está centralizada en `PaginationHelper.paginate(i
 - `getClubSummary()` → `GET /api/club/resumen` (usado en `home.js`).
 
 ### `playerService.js`
-- `getPlayers({ page, size, posicion })` → `GET /api/jugadores` (usado en `plantilla.js`).
-- `getPlayerById(id)` → `GET /api/jugadores/{id}` (usado en el modal de `plantilla.js`).
+- `getPlayers({ page, size, posicion })` → `GET /api/jugadores` (usado en `plantilla.js` y para el selector MVP en `calendario.js`).
+- `getPlayerById(id)` → `GET /api/jugadores/{id}` (usado en el modal y edición de `plantilla.js`).
 - `getPlayerRankings()` → `GET /api/jugadores/rankings` (usado en `home.js` y `plantilla.js`).
-- `createPlayer(player)` → `POST /api/jugadores`
-- `updatePlayer(id, player)` → `PUT /api/jugadores/{id}`
-- `addPlayerStats(id, stats)` → `PATCH /api/jugadores/{id}/estadisticas`
-- `deletePlayer(id)` → `DELETE /api/jugadores/{id}`
+- `createPlayer(player)` → `POST /api/jugadores` (usado en `plantilla.js`).
+- `updatePlayer(id, player)` → `PUT /api/jugadores/{id}` (usado en `plantilla.js`).
+- `addPlayerStats(id, stats)` → `PATCH /api/jugadores/{id}/estadisticas` (usado en `plantilla.js`).
+- `deletePlayer(id)` → `DELETE /api/jugadores/{id}` (usado en `plantilla.js`).
 
 ### `matchService.js`
 - `getMatches({ page, size, jornada, estado, soloClub })` → `GET /api/partidos` (usado en `calendario.js`).
 - `getMatchById(id)` → `GET /api/partidos/{id}` (usado en el modal de `calendario.js`).
-- `createMatch(match)` → `POST /api/partidos`
-- `recordMatchResult(id, result)` → `PATCH /api/partidos/{id}/resultado`
-- `voteMatchMvp(id, playerId)` → `POST /api/partidos/{id}/mvp`
+- `createMatch(match)` → `POST /api/partidos` (usado en `calendario.js`).
+- `updateMatch(id, match)` → `PUT /api/partidos/{id}` (usado en `calendario.js` para edición general del encuentro).
+- `deleteMatch(id)` → `DELETE /api/partidos/{id}` (usado en `calendario.js`).
+- `recordMatchResult(id, result)` → `PATCH /api/partidos/{id}/resultado` (usado en `calendario.js`).
+- `voteMatchMvp(id, playerId)` → `POST /api/partidos/{id}/mvp` (usado en el modal de `calendario.js`).
 
 ### `standingService.js`
 - `getStandings(search)` → `GET /api/clasificacion` (usado en `home.js` y `clasificacion.js`).
 
 ### `galleryService.js`
 - `getGallery({ page, size, tipo })` → `GET /api/galeria` (usado en `galeria.js`).
-- `createGalleryItem(item)` → `POST /api/galeria`
-- `deleteGalleryItem(id)` → `DELETE /api/galeria/{id}`
+- `createGalleryItem(item)` → `POST /api/galeria` (usado en `galeria.js`).
+- `deleteGalleryItem(id)` → `DELETE /api/galeria/{id}` (usado en `galeria.js`).
